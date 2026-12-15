@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F6F8" />
+    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ① 로그인 화면 -->
+    <section id="login-view" class="login-view" hidden>
+      <div class="login-card">
+        <div class="login-mark">🤝</div>
+        <h1>AI 비서실</h1>
+        <p class="login-sub">피클 + 메타 뮤즈가 같은 방에서 말하고,<br />서로 회의합니다.</p>
+        <div id="g_id_signin" class="gsi-slot"></div>
+        <p id="login-hint" class="login-hint"></p>
+      </div>
+    </section>
+
+    <!-- ② 대시보드 -->
+    <div id="app-view" class="app-view" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>AI 비서실</h1>
+          <span id="who" class="who"></span>
+        </div>
+        <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-office" class="tab is-active" role="tab" aria-selected="true" type="button">비서실 지시</button>
+        <button id="tab-chat" class="tab" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
+      </nav>
+
+      <!-- 탭 1: 비서실 지시 (1회 질문) -->
+      <main id="panel-office" class="panel">
+        <div class="card">
+          <label class="field-label" for="target-select">대상</label>
+          <select id="target-select" class="select">
+            <option value="web">메타 뮤즈 · 기획·아이디어</option>
+            <option value="pickle">피클AI · 실행·브라우저·메일</option>
+          </select>
+
+          <label class="field-label" for="office-input">지시 내용</label>
+          <textarea id="office-input" class="textarea" rows="3" placeholder="한 번만 물어볼 내용을 적어 주세요"></textarea>
+
+          <button id="office-send" class="primary-btn" type="button">지시 보내기</button>
+          <p class="hint">보내면 25초마다 답을 확인하고, 답이 도착하면 바로 화면에 띄우고 확인 처리합니다.</p>
+        </div>
+
+        <div id="office-feed" class="office-feed">
+          <div class="empty-state" id="office-empty">아직 보낸 지시가 없어요</div>
+        </div>
+      </main>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <main id="panel-chat" class="panel" hidden>
+        <div class="chat-toolbar">
+          <span id="chat-status" class="chat-status">대화를 불러오는 중…</span>
+          <div class="chat-tools">
+            <button id="rewind-btn" class="ghost-btn" type="button" hidden>되돌리기</button>
+            <button id="clear-btn" class="ghost-btn" type="button">정리</button>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+        <div class="composer">
+          <div class="mode-row">
+            <div class="mode-toggle" role="group" aria-label="질문 방식">
+              <button id="mode-single" class="mode-btn is-active" type="button">💬 1회 질문</button>
+              <button id="mode-meeting" class="mode-btn" type="button">🤝 자동 회의</button>
+            </div>
+            <div id="turn-pills" class="pills" hidden>
+              <button class="pill" data-turns="4" type="button">4턴</button>
+              <button class="pill" data-turns="6" type="button">6턴</button>
+              <button class="pill" data-turns="8" type="button">8턴</button>
+            </div>
+          </div>
+          <div class="input-row">
+            <textarea id="chat-input" class="textarea chat-input" rows="1" placeholder="메타 뮤즈에게 한 번 질문합니다"></textarea>
+            <button id="chat-send" class="send-btn" type="button" aria-label="보내기">↑</button>
+          </div>
+          <p id="chat-hint" class="hint">1회 질문은 메타 뮤즈가 답하고, 자동 회의는 뮤즈 → 피클 순으로 번갈아 답합니다.</p>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js"></script>
+  </body>
+</html>
